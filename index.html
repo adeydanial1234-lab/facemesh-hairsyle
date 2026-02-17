@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Penggaya Rambut - Analisis Bentuk Muka</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- MediaPipe Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>AI Penggaya Rambut</h1>
+            <p>Imbas wajah anda untuk cadangan gaya rambut yang sesuai.</p>
+        </header>
+
+        <main class="scanner-interface">
+            <div class="video-container">
+                <video class="input_video" playsinline></video>
+                <canvas class="output_canvas"></canvas>
+                <div class="loading-overlay" id="loading">
+                    <div class="spinner"></div>
+                    <p>Sedang Memuatkan AI...</p>
+                </div>
+            </div>
+
+            <div class="results-panel glass-panel">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Menunggu Wajah...</span>
+                </div>
+
+                <div class="result-card">
+                    <h2>Bentuk Muka Anda</h2>
+                    <div class="shape-display">
+                        <span id="face-shape-result">--</span>
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h3>Gaya Rambut Disyorkan:</h3>
+                    <ul id="hair-recommendations-list">
+                        <li>Sila pandang kamera untuk analisis.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Dikuasakan oleh MediaPipe AI</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
